@@ -1,10 +1,11 @@
 <?php
-require_once __DIR__ . '/../config/conexion.php';
-require_once __DIR__ . '/../config/schema_helpers.php';
 
-date_default_timezone_set('America/Lima');
+require_once '../config/conexion.php';
+require_once '../config/schema_helpers.php';
+
 $hoy = date('Y-m-d');
 $fechaParam = trim((string)($_GET['fecha'] ?? $hoy));
+
 $fechaCierre = $hoy;
 
 if(preg_match('/^\d{4}-\d{2}-\d{2}$/', $fechaParam)){
@@ -30,6 +31,7 @@ $totalPendienteDia = 0;
 $fechasPendientesCierre = [];
 
 try {
+
     asegurarColumnasPagos($conn);
 
     $stmtPendientesCierre = $conn->prepare("
@@ -41,7 +43,7 @@ try {
             WHERE vp.estado = 1
               AND v.estado = 1
               AND vp.fechaPago IS NOT NULL
-        ) fechas
+        ) as fechas
         WHERE fechas.fecha_cierre <= ?
           AND NOT EXISTS (
               SELECT 1
@@ -53,6 +55,7 @@ try {
         ORDER BY fechas.fecha_cierre DESC
         LIMIT 10
     ");
+
     $stmtPendientesCierre->execute([$hoy]);
     $fechasPendientesCierre = $stmtPendientesCierre->fetchAll(PDO::FETCH_COLUMN);
 
@@ -201,6 +204,8 @@ try {
         GROUP BY p.productoID, p.nombre, p.precioCompra, d.precioUnitario
         ORDER BY p.nombre
     ");
+
+
     $stmtGanancia->execute([$fechaCierre]);
     $detalleGanancia = $stmtGanancia->fetchAll(PDO::FETCH_ASSOC);
 
@@ -227,16 +232,17 @@ foreach($cierres as $c){
     }
 }
 
-function cantidadCierre($valor): string {
-    $numero = (float)$valor;
-    $redondeado = round($numero);
+// function cantidadCierre($valor): string {
+//     $numero = (float)$valor;
+//     $redondeado = round($numero);
 
-    if(abs($numero - $redondeado) < 0.0001){
-        return (string)(int)$redondeado;
-    }
+//     if(abs($numero - $redondeado) < 0.0001){
+//         return (string)(int)$redondeado;
+//     }
 
-    return number_format($numero, 2, '.', '');
-}
+//     return number_format($numero, 2, '.', '');
+// }
+
 ?>
 
 <!DOCTYPE html>
@@ -249,23 +255,19 @@ function cantidadCierre($valor): string {
 <body>
 
 <div class="cierres-container">
+
     <div class="cierre-encabezado">
+
         <div>
             <h2>Cierre de Caja (<?= htmlspecialchars($fechaCierreTexto) ?>)</h2>
-            <?php if(!$esCierreHoy): ?>
+            <?php if(!$fechaCierreTexto): ?>
                 <p>Estas revisando un dia anterior pendiente de cierre.</p>
             <?php endif; ?>
         </div>
 
         <form class="selector-cierre filtros-historial" data-page="cierres.php">
             <label for="fecha-cierre">Fecha de cierre</label>
-            <input
-                type="date"
-                id="fecha-cierre"
-                name="fecha"
-                value="<?= htmlspecialchars($fechaCierre) ?>"
-                max="<?= htmlspecialchars($hoy) ?>"
-            >
+            <input type="date" id="fecha-cierre" name="fecha" value="<?= htmlspecialchars($fechaCierre) ?>" max="<?= htmlspecialchars($hoy) ?>">            
             <button type="submit">Ver fecha</button>
         </form>
     </div>
@@ -368,6 +370,8 @@ function cantidadCierre($valor): string {
             <?= ($cierreRealizado || empty($cierres)) ? 'disabled' : '' ?>
         >Guardar Cierre</button>
     </div>
+
+    /* DETALLE DE GANANCIA */
 
     <h2>Detalle de Ganancia</h2>
 

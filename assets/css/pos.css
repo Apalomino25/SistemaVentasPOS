@@ -22,7 +22,7 @@ body{
 
 .container,
 .pos-container{
-    width:min(1280px, calc(100% - 32px));
+    width:min(1920px, calc(100% - 32px));
     margin:22px auto;
     padding:22px;
     background:var(--color-card);

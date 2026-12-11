@@ -91,6 +91,24 @@ $esAdmin = in_array($rolSesion, ['administrador', 'admin'], true);
             </div>
         </div>
 
+        <div class="dropdown">
+            <button class="menu-btn">
+                <i class="fa-solid fa-truck"></i><span class="titulo-botones"> cierres2</span>
+                <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="dropdown-content">
+                <!-- <a href="#"><i class="fa-solid fa-file"></i> Nueva Guía</a> -->
+                <a onclick="cargarPagina('cierres2.php')">
+                    <i class="fa-solid fa-folder"></i> cierres2
+                </a>
+            </div>
+        </div>
+
+
+
+
+
+
         <?php if($esAdmin): ?>
         <div class="dropdown">
             <button class="menu-btn" onclick="cargarPagina('compras.php')">
