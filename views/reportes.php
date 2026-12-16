@@ -1,11 +1,11 @@
 <?php
+
 require_once __DIR__ . "/../config/conexion.php";
 require_once __DIR__ . "/../config/schema_helpers.php";
 
 $clienteGeneral = obtenerClienteGeneral($conn);
 $fechaDesde = $_GET['fecha_desde'] ?? date('Y-m-01');
 $fechaHasta = $_GET['fecha_hasta'] ?? date('Y-m-d');
-$clienteID = intval($_GET['clienteID'] ?? 0);
 
 $paramsFecha = [
     ':desde' => $fechaDesde,

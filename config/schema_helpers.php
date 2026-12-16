@@ -460,4 +460,27 @@ function obtenerClienteGeneral(PDO $conn): array {
     $stmt->execute([$conn->lastInsertId()]);
     return $stmt->fetch(PDO::FETCH_ASSOC);
 }
+
+
+
+
+
+// function obtenerClienteGeneral(PDO $conn): array {
+//     $stmt = $conn->prepare("
+//         SELECT *
+//         FROM clientes
+//         WHERE clienteID = 1
+//           AND estado = 1
+//         LIMIT 1
+//     ");
+//     $stmt->execute();
+
+//     $cliente = $stmt->fetch(PDO::FETCH_ASSOC);
+
+//     if ($cliente === false) {
+//         throw new RuntimeException('No se encontró el cliente general.');
+//     }
+
+//     return $cliente;
+// }
 ?>

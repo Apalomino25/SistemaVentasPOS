@@ -26,9 +26,14 @@ $fechaCierreTexto = date('d-m-Y', strtotime($fechaCierre));
 $esCierreHoy = $fechaCierre === $hoy;
 $cierreRealizado = false;
 $cierres = [];
-$detalleGanancia = [];
+
 $totalPendienteDia = 0;
 $fechasPendientesCierre = [];
+
+
+$detalleGanancia = [];   // definimos la lista vacia
+
+
 
 try {
 
@@ -232,16 +237,16 @@ foreach($cierres as $c){
     }
 }
 
-// function cantidadCierre($valor): string {
-//     $numero = (float)$valor;
-//     $redondeado = round($numero);
+function cantidadCierre($valor): string {
+    $numero = (float)$valor;
+    $redondeado = round($numero);
 
-//     if(abs($numero - $redondeado) < 0.0001){
-//         return (string)(int)$redondeado;
-//     }
+    if(abs($numero - $redondeado) < 0.0001){
+        return (string)(int)$redondeado;
+    }
 
-//     return number_format($numero, 2, '.', '');
-// }
+    return number_format($numero, 2, '.', '');
+}
 
 ?>
 
@@ -407,6 +412,7 @@ foreach($cierres as $c){
             </tr>
         </tbody>
     </table>
+    
 </div>
 
 <script src="../assets/js/pos.js?v=<?= filemtime(__DIR__ . '/../assets/js/pos.js') ?>"></script>
